@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiftLog</title>
+</head>
+<body>
+  <h1>LiftLog is running</h1>
+  <p id="status">Checking server...</p>
+  <script>
+    fetch('/api/health')
+      .then((r) => r.json())
+      .then((d) => { document.getElementById('status').textContent = 'Server says: ' + d.status; });
+  </script>
+</body>
+</html>
