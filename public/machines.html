@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LiftLog - Machines</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>LiftLog</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="machines.html">Machines</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Gym Machines</h2>
+    <p>Click a machine to see how to use it.</p>
+
+    <div id="machineList"></div>
+
+    <div id="machineInfo"></div>
+  </div>
+
+  <div class="container">
+    <h2>Save a Workout</h2>
+    <form id="workoutForm">
+      Machine:
+      <select id="machineSelect"></select>
+      Sets:
+      <input type="number" id="setsInput" min="1" max="20" value="3">
+      Reps:
+      <input type="number" id="repsInput" min="1" max="100" value="10">
+      <br>
+      Notes:
+      <input type="text" id="notesInput" size="40">
+      <button type="submit">Save Workout</button>
+    </form>
+    <p id="saveMessage"></p>
+  </div>
+
+  <div class="container">
+    <h2>Saved Workouts</h2>
+    <div id="workoutList"></div>
+  </div>
+
+  <footer>LiftLog - INST377 Final Project</footer>
+
+  <script src="machines.js"></script>
+</body>
+</html>
