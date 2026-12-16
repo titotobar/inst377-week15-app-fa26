@@ -57,6 +57,16 @@ async function loadMachines() {
   });
 }
 
+// words to search wger with, since wger doesn't use the same names as the gym
+const wgerTerms = {
+  'Leg Press': 'leg press',
+  'Lat Pulldown': 'lat pulldown',
+  'Chest Press Machine': 'chest press',
+  'Seated Cable Row': 'seated cable row',
+  'Shoulder Press Machine': 'shoulder press',
+  'Seated Leg Curl': 'leg curl'
+};
+
 function showMachine(machine) {
   const info = document.getElementById('machineInfo');
   info.innerHTML =
@@ -65,7 +75,44 @@ function showMachine(machine) {
     '<p>' + machine.how_to_use + '</p>' +
     '<h4>What your body is doing</h4>' +
     '<p>' + machine.body_steps.replace(/\n/g, '<br>') + '</p>' +
-    '<p>Tempo: ' + machine.tempo_seconds + ' seconds per rep</p>';
+    '<p>Tempo: ' + machine.tempo_seconds + ' seconds per rep</p>' +
+    '<button id="wgerButton">Load reference data</button>' +
+    '<div id="wgerInfo"></div>';
+
+  document.getElementById('wgerButton').onclick = function () {
+    loadReference(machine);
+  };
+}
+
+async function loadReference(machine) {
+  const box = document.getElementById('wgerInfo');
+  box.innerHTML = 'Loading...';
+
+  const term = wgerTerms[machine.name] || machine.name;
+  const res = await fetch('/api/exercise-info?term=' + encodeURIComponent(term));
+  const data = await res.json();
+
+  // the server sends back an error message if wger had no match
+  if (!res.ok) {
+    box.innerHTML = '<p>' + data.error + '</p>';
+    return;
+  }
+
+  let equipment = 'Not listed';
+  if (data.equipment.length > 0) {
+    equipment = data.equipment.join(', ');
+  }
+
+  box.innerHTML =
+    '<h4>Reference from wger</h4>' +
+    '<p>Exercise: ' + data.name + '</p>' +
+    '<p>Muscles: ' + data.muscles.join(', ') + '</p>' +
+    '<p>Equipment: ' + equipment + '</p>' +
+    '<p>' + data.description + '</p>';
+
+  if (data.image) {
+    box.innerHTML += '<img src="' + data.image + '" width="250">';
+  }
 }
 
 async function loadWorkouts() {
@@ -110,6 +157,8 @@ async function loadWorkouts() {
   });
 
   document.getElementById('workoutList').appendChild(table);
+
+  drawChart(workouts);
 }
 
 async function saveWorkout(event) {
@@ -152,3 +201,39 @@ function startPage() {
 }
 
 window.onload = startPage;
+
+let workoutChart;
+
+function drawChart(workouts) {
+  // add up sets x reps for each machine
+  const totals = {};
+  workouts.forEach((workout) => {
+    if (!totals[workout.machine_name]) {
+      totals[workout.machine_name] = 0;
+    }
+    totals[workout.machine_name] += workout.sets * workout.reps;
+  });
+
+  // if there is already a chart, get rid of it before drawing a new one
+  if (workoutChart) {
+    workoutChart.destroy();
+  }
+
+  const ctx = document.getElementById('workoutChart');
+  workoutChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: Object.keys(totals),
+      datasets: [{
+        label: 'Total reps logged',
+        data: Object.values(totals),
+        backgroundColor: '#3d5a99'
+      }]
+    },
+    options: {
+      scales: {
+        y: { beginAtZero: true }
+      }
+    }
+  });
+}

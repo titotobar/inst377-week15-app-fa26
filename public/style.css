@@ -93,3 +93,8 @@ form input, form select {
 #saveMessage {
   font-weight: bold;
 }
+
+#chartBox {
+  width: 700px;
+  margin: 0 auto;
+}
