@@ -98,3 +98,16 @@ form input, form select {
   width: 700px;
   margin: 0 auto;
 }
+
+.swiper {
+  width: 100%;
+  height: 220px;
+}
+
+.swiper-slide {
+  background-color: #eef2fb;
+  text-align: center;
+  padding-top: 40px;
+  box-sizing: border-box;
+  border-radius: 6px;
+}

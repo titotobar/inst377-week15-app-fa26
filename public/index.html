@@ -1,17 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LiftLog</title>
+  <title>LiftLog - Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>LiftLog is running</h1>
-  <p id="status">Checking server...</p>
-  <script>
-    fetch('/api/health')
-      .then((r) => r.json())
-      .then((d) => { document.getElementById('status').textContent = 'Server says: ' + d.status; });
-  </script>
+  <header>
+    <h1>LiftLog</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="machines.html">Machines</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Learn how to use the gym machines</h2>
+    <p>
+      Walking into a gym and not knowing how to use the machines is hard.
+      LiftLog shows you how each machine works, what your body is doing during the movement,
+      and how many sets and reps to aim for. You can also save your workouts and see your progress.
+    </p>
+    <p><a href="machines.html"><button>Go to the Machines</button></a></p>
+  </div>
+
+  <div class="container">
+    <h2>Machines you can learn</h2>
+    <div class="swiper">
+      <div class="swiper-wrapper" id="slideWrapper"></div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </div>
+
+  <footer>LiftLog - INST377 Final Project</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
