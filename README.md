@@ -1,6 +1,6 @@
 LiftLog helps people who are new to the gym figure out how to use the machines. 
 Pick a machine and it tells you how to use it, what your body should be doing, and how many sets and reps to try. 
-You can also save your workouts and see a chart of how much you've done on each machine. Made by Tito Tobar for the INST 377 final project. 
+You can also save your workouts and see a chart of how much you've done on each machine. Made by Donald Tobar Diaz for the INST 377 final project. 
 
 Live site: https://inst377-week15-app-fa26-l84c.vercel.app. 
 

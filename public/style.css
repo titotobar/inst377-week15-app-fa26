@@ -111,3 +111,10 @@ form input, form select {
   box-sizing: border-box;
   border-radius: 6px;
 }
+
+.pumpPic {
+  width: 200px;
+  border-radius: 6px;
+  display: block;
+  margin-bottom: 10px;
+}
