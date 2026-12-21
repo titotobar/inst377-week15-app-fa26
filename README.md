@@ -20,3 +20,4 @@ Known bugs: the wger search goes by name, so Lat Pulldown can match Lat Pulldown
 The how-to text in the database is still placeholder text and there are no video links yet. It only looks right on a desktop screen, not on phones. 
 Supabase's free plan pauses a project that isn't used for a while, and then the machines won't load until it's turned back on. The tests don't cover the routes that need Supabase or wger. 
 Roadmap: write real instructions and add a YouTube video for each machine, add more machines and a search box, add logins so everyone sees only their own workouts, and make it work on phones.
+(Helped debug with AI)
